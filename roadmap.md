@@ -1,0 +1,50 @@
+# Roadmap
+
+- [x] Wordle del piccolo segretino: password legata alla soluzione, pagina bianca dopo la sconfitta e soluzioni fallite escluse dai nuovi tentativi.
+
+- [x] Logo manga del personaggio, integrato nel sito
+- [x] Pagina /supa raggiungibile cliccando il logo
+- [x] Togliere il focus promozionale sulle camicie e usare testo placeholder
+- [x] Pulsante "Decolla ora" che porta a una pagina "coming soon"
+- [x] Collegamento a Spicy Dungeon con avvio su itch.io e credito ad AnxDev
+- [x] "Scopri la mia storia" come pulsante che apre la pagina /storia con testo placeholder
+- [x] Musica di sottofondo a volume basso solo nella pagina /storia
+- [x] Riquadro con poster 'faboball / manfredonia' cupo ed epico sotto la storia
+- [x] Pioggia e nebbia che crescono scendendo, con sfondo che diventa grigio
+- [x] Personaggio che osserva: solo ai lati, piccolo, raro, con scritta "LUI TI OSSERVA" e glitch audio
+- [x] Base in fondo alla pagina: porto e fortezza senza cielo
+- [x] Apparizione del personaggio: fade in istantaneo, fade out graduale
+- [x] Glitch leggermente più lungo, apparizioni solo dopo la fanart e prima apparizione garantita durante la discesa
+- [x] Specchiare porto e fortezza e integrarli come base fondante della pagina
+- [x] Specchiare ogni immagine sul proprio lato e allungare la base verso l'alto
+- [x] Accorciare l'apparizione di «LUI TI OSSERVA» mantenendola notabile
+- [x] Sostituire il testo di Missione con una statuina originale in completo viola
+- [x] Scorreggia quando compare la scritta "supa"
+- [x] Mettere la nuova immagine della statuina al posto di quella in Missione, centrata meglio
+- [x] Ritagliare la foto del piatto di spaghetti viola e aggiungerla alla schermata merchandise con statuina e auto
+- [x] Pagina "LUI TI OSSERVA": clic sul personaggio, primo piano su sfondo nero, solo suono di vento, parole "lui"/"ti"/"osserva" che compaiono scendendo, uscita solo premendo tutte e tre con rumore forte, flash dell'immagine allegata per 0,75 s durante l'effetto spaventoso
+- [x] Watcher: clic porta a /osserva, spawn casuale, +0,6s durata
+- [x] Crediti audio in fondo alla home
+- [x] Tempesta: fine istantanea, pioggia distribuita; logo silhouette tinta unita
+- [x] Scorreggia quando si preme "coglione" nella pagina bianca
+- [x] Vignetta "viola bianco" dopo il paragrafo "Codice IBAN" nella pagina storia
+- [x] Wordle: accettare solo parole vere (vocabolario italiano + inglese) più le soluzioni
+- [x] Scritte "coglione" -> "coglioneeeee"
+- [x] Testo modificabile dopo la vignetta in /storia
+- [x] Locandina dopo «verità...» con la scritta corretta «QUESTA STORIA È STATA OFFERTA DA FARTPORNCHAT.NET!» (È maiuscola).
+- [x] Apparizione pop-up della locandina con tante stelline attorno quando entra nella vista.
+- [x] Animazione della locandina attivata solo quando è davvero inquadrata.
+- [x] Locandina «Questa storia è stata offerta da...» più centrata tra le due caselle di testo.
+- [x] Parte buona nascosta sotto il fondo: sblocco rarissimo, discesa bianca, scelta "ti fidi?", dono del Codice IBAN e badge dorato "IT" in home.
+- [x] Parte buona: testi non sovrapposti, uccelli più naturali, vento appena udibile, sblocco più raro e più raro dopo ogni "no".
+- [x] Parte buona: pulsanti di test rimossi («test: parte buona» e «test: reset progresso»).
+- [x] Rarità dello sblocco abbassata a 1 su 250 spinte (0,4% per spinta).
+- [x] Dopo «sì»: luce angelica che avvolge lo schermo e badge «IT» immediato con animazione, senza ricaricare.
+- [x] Rarità iniziale dello sblocco portata da 1 su 250 a 1 su 150 (0,67% per spinta).
+- [x] Pulsante di test per il reset del progresso: rimosso insieme a «test: parte buona».
+- [x] Paragrafi della pagina storia avvicinati leggermente (spazi principali da 34vh a 26vh).
+- [x] Premio IBAN: messaggio sonoro in basso a sinistra al ritorno, poi badge; luce bianca crescente e atmosfera più tranquilla e angelica.
+- [x] Uccelli più udibili (volume 0,11), avvio entro 0,4–1,8 secondi e ripresa audio dopo un gesto, senza trilli ripetitivi.
+- [x] Porto e fortezza riportati com'erano prima: in fondo alla pagina, senza squarci, cedimento o macerie.
+- [x] Uccelli ripristinati a volume 0,28, avvio entro 0,2–0,9 secondi e segnale verificato durante la discesa.
+- [x] Probabilità iniziale dello sblocco portata a 1 su 100 (1% per spinta).
