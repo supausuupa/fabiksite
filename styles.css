@@ -1,0 +1,417 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Bowlby One", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-secret-blank: var(--secret-blank);
+  --color-secret-ink: var(--secret-ink);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --secret-blank: oklch(1 0 0);
+  --secret-ink: oklch(0 0 0);
+  --wordle-correct: oklch(0.48 0.12 155);
+  --wordle-present: oklch(0.75 0.14 85);
+  --wordle-absent: oklch(0.44 0 0);
+  --wordle-letter: oklch(1 0 0);
+  --radius: 0.625rem;
+  --background: oklch(0.96 0.03 85);
+  --foreground: oklch(0.25 0.08 300);
+  --card: oklch(0.98 0.02 85);
+  --card-foreground: oklch(0.25 0.08 300);
+  --popover: oklch(0.98 0.02 85);
+  --popover-foreground: oklch(0.25 0.08 300);
+  --primary: oklch(0.42 0.17 300);
+  --primary-foreground: oklch(0.97 0.03 85);
+  --secondary: oklch(0.88 0.06 300);
+  --secondary-foreground: oklch(0.25 0.08 300);
+  --muted: oklch(0.92 0.03 300);
+  --muted-foreground: oklch(0.45 0.06 300);
+  --accent: oklch(0.85 0.16 90);
+  --accent-foreground: oklch(0.55 0.15 60);
+  --shadow-elegant: 0 12px 30px -10px oklch(0.42 0.17 300 / 0.5);
+  --foundation-mask-solid: oklch(0 0 0);
+  --foundation-mask-clear: oklch(0 0 0 / 0);
+  --foundation-earth: oklch(0.43 0 0);
+  --story-sponsor-spark: oklch(0.91 0.2 125);
+  --story-sponsor-spark-light: oklch(0.98 0.025 90);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* La scritta sopra il personaggio che osserva: tremola appena. */
+@keyframes watcher-flicker {
+  0%,
+  40%,
+  46%,
+  62%,
+  66%,
+  100% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.2;
+  }
+  64% {
+    opacity: 0.45;
+  }
+}
+
+.watcher-label {
+  animation: watcher-flicker 1.7s steps(1, end) infinite;
+  text-shadow: 0 0 12px oklch(0.577 0.245 27.325 / 0.5);
+}
+
+/* La scritta "supa" compare di colpo, insieme alla scorreggia. */
+@keyframes supa-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.supa-pop {
+  animation: supa-pop 340ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+/* Nube di gas verde che esce da "supa". */
+@keyframes supa-gas {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+  25% { opacity: 0.8; }
+  60% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.8); }
+}
+
+.supa-gas {
+  background: radial-gradient(circle, oklch(0.78 0.2 135 / 0.9), oklch(0.6 0.18 140 / 0.5) 55%, transparent 72%);
+  filter: blur(8px);
+  opacity: 0;
+  animation: supa-gas 2.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supa-gas { animation-duration: 0.01ms; }
+}
+
+/* Porto e fortezza condividono un unico terreno senza bordi fotografici. */
+.story-foundation {
+  height: clamp(250px, 44vw, 700px);
+  isolation: isolate;
+}
+
+.story-foundation img {
+  transform: scaleX(1);
+  object-fit: fill;
+  mix-blend-mode: luminosity;
+  mask-composite: intersect;
+}
+
+.story-foundation-port {
+  width: 55%;
+  height: 82%;
+  opacity: 0.85;
+  mask-image:
+    linear-gradient(to right, var(--foundation-mask-solid), var(--foundation-mask-solid) 77%, var(--foundation-mask-clear)),
+    linear-gradient(to bottom, var(--foundation-mask-clear), var(--foundation-mask-solid) 9%, var(--foundation-mask-solid) 78%, var(--foundation-mask-clear));
+}
+
+.story-foundation-fortress {
+  width: 55%;
+  height: 92%;
+  opacity: 0.92;
+  mask-image:
+    linear-gradient(to right, var(--foundation-mask-clear), var(--foundation-mask-solid) 17%, var(--foundation-mask-solid)),
+    linear-gradient(to bottom, var(--foundation-mask-clear), var(--foundation-mask-solid) 6%, var(--foundation-mask-solid) 76%, var(--foundation-mask-clear));
+}
+
+.story-foundation-ground {
+  background: linear-gradient(to bottom,
+    var(--foundation-mask-clear) 64%,
+    color-mix(in oklch, var(--foundation-surface) 45%, var(--foundation-mask-clear)) 80%,
+    color-mix(in oklch, var(--foundation-surface) 85%, var(--foundation-earth)) 100%);
+}
+
+@media (max-width: 640px) {
+  .story-foundation {
+    height: clamp(175px, 44vw, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watcher-label {
+    animation: none;
+  }
+}
+
+@keyframes iban-text { 0%,100% { opacity: 1 } }
+@keyframes storm-in { 0%,100% { opacity: 1 } }
+@keyframes storm-rain { from { translate: 0 -15vh } to { translate: -20vh 110vh } }
+@keyframes storm-flash { 0% { opacity: .95 } 4% { opacity: .1 } 8% { opacity: .8 } 12% { opacity: 0 } 40% { opacity: 0 } 43% { opacity: .5 } 47% { opacity: 0 } 70% { opacity: 0 } 72% { opacity: .25 } 76%,100% { opacity: 0 } }
+@keyframes storm-bolt { 0% { opacity: 1 } 5% { opacity: .3 } 9% { opacity: 1 } 25% { opacity: 1 } 100% { opacity: 0 } }
+
+@keyframes osserva-premuta {
+  0% { transform: scale(1); text-shadow: none; filter: blur(0) }
+  20% { transform: scale(1.35) skewX(-8deg); text-shadow: 0 0 30px #ff2020, 0 0 60px #ff0000; filter: blur(1px) }
+  40% { transform: scale(0.92) translateX(-3px); }
+  60% { transform: scale(1.08) translateX(3px); }
+  100% { transform: scale(1); text-shadow: 0 0 14px rgb(208 24 24 / 0.7); filter: blur(0) }
+}
+.osserva-premuta { animation: osserva-premuta 0.6s ease-out forwards; }
+
+.wordle-tile {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.wordle-correct { background: var(--wordle-correct); color: var(--wordle-letter); border-color: var(--wordle-correct); }
+.wordle-present { background: var(--wordle-present); color: var(--secret-ink); border-color: var(--wordle-present); }
+.wordle-absent { background: var(--wordle-absent); color: var(--wordle-letter); border-color: var(--wordle-absent); }
+
+.story-sponsor-photo { opacity: 0; }
+.story-sponsor-visible .story-sponsor-photo {
+  animation: story-sponsor-pop 700ms cubic-bezier(.2,.9,.3,1.15) both;
+}
+.story-sponsor-star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  color: var(--story-sponsor-spark);
+  opacity: 0;
+  translate: -50% -50%;
+}
+.story-sponsor-star:nth-child(3n) { color: var(--story-sponsor-spark-light); }
+.story-sponsor-visible .story-sponsor-star {
+  animation: story-sponsor-spark 1400ms ease-out var(--star-delay) both;
+}
+@keyframes story-sponsor-pop {
+  0% { opacity: 0; transform: translateY(20px) scale(.75); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.025); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes story-sponsor-spark {
+  0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  20% { opacity: 1; transform: scale(1.15) rotate(0); }
+  65% { opacity: .85; }
+  100% { opacity: 0; transform: translate(var(--star-x), var(--star-y)) scale(.2) rotate(80deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-sponsor-photo { opacity: 1; animation: none !important; }
+  .story-sponsor-star { display: none; }
+}
+
+/* Good side: the angel shimmers like a mirage. */
+@keyframes good-side-mirage {
+  0%, 100% { transform: translateY(0) skewX(0deg) scaleY(1); }
+  50% { transform: translateY(-8px) skewX(1.2deg) scaleY(1.015); }
+}
+.good-side-mirage { animation: good-side-mirage 4s ease-in-out infinite; }
+@keyframes good-side-gift { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.good-side-gift { animation: good-side-gift 600ms cubic-bezier(.2,.9,.3,1.2) both; }
+@media (prefers-reduced-motion: reduce) { .good-side-mirage, .good-side-gift { animation: none; } }
+
+/* Dopo il «sì», una semplice luce bianca cresce fino a riempire la scena. */
+.good-side-blessing {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--secret-blank);
+  opacity: 0;
+  pointer-events: none;
+  animation: good-side-white-light 3.5s ease-in-out both;
+}
+@keyframes good-side-white-light {
+  0% { opacity: 0; }
+  30% { opacity: 0.12; }
+  72% { opacity: 0.66; }
+  100% { opacity: 1; }
+}
+
+/* Prima compare il messaggio in basso a sinistra; il badge arriva solo dopo. */
+.iban-unlock-notice {
+  animation: iban-unlock-notice 3.2s ease-in-out both;
+}
+@keyframes iban-unlock-notice {
+  0% { opacity: 0; transform: translateY(24px) scale(0.92); }
+  12% { opacity: 1; transform: translateY(0) scale(1.03); }
+  18%, 78% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+/* Il traguardo appare subito, con un piccolo rimbalzo e un alone dorato. */
+.iban-badge {
+  position: relative;
+}
+.iban-badge-celebrate {
+  animation: iban-badge-arrive 1.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.iban-badge-celebrate::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid oklch(0.82 0.16 85 / 0.85);
+  border-radius: 10px;
+  pointer-events: none;
+  animation: iban-badge-halo 1.8s ease-out both;
+}
+@keyframes iban-badge-arrive {
+  0% { opacity: 0; transform: scale(0.2) rotate(-18deg); filter: brightness(1.8); }
+  35% { opacity: 1; transform: scale(1.65) rotate(8deg); filter: brightness(1.5); }
+  55% { transform: scale(0.9) rotate(-3deg); }
+  75% { transform: scale(1.12) rotate(2deg); filter: brightness(1.15); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: brightness(1); }
+}
+@keyframes iban-badge-halo {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .good-side-blessing { animation: none; opacity: 0.65; }
+  .iban-unlock-notice, .iban-badge-celebrate { animation: none; }
+  .iban-badge-celebrate::after { display: none; }
+}
